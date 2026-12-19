@@ -278,8 +278,18 @@
   (should (fboundp 'macos-notifications--open)))
 
 (ert-deftest macos-notifications-tests-gui-gate ()
-  (should-error (macos-notifications-notify :title "t" :body "b")
-                :type 'user-error))
+  (let ((macos-notifications--callbacks (make-hash-table))
+        (macos-notifications--ids nil)
+        (macos-notifications--counter 0))
+    (cl-letf (((symbol-function 'macos-notifications--ensure-channel) #'ignore)
+              ((symbol-function 'macos-notifications--notify) (lambda (&rest _) 1)))
+      (dolist (ws '(nil x))
+        (cl-letf (((symbol-function 'window-system) (lambda (&optional _) ws)))
+          (should-error (macos-notifications-notify :title "t" :body "b")
+                        :type 'user-error)))
+      (dolist (ws '(ns mac))
+        (cl-letf (((symbol-function 'window-system) (lambda (&optional _) ws)))
+          (should (integerp (macos-notifications-notify :title "t" :body "b"))))))))
 
 (provide 'macos-notifications-tests)
 ;;; macos-notifications-tests.el ends here

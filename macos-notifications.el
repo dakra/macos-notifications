@@ -32,8 +32,8 @@
 ;; dynamic module and delivers clicks on them back to Lisp.  The API
 ;; mirrors `notifications-notify' where macOS allows.
 ;;
-;; Requires a GUI Emacs.app (NS build) running from an app bundle that
-;; LaunchServices knows about.
+;; Requires a GUI Emacs.app (NS build or Emacs Mac port) running from
+;; an app bundle that LaunchServices knows about.
 
 ;;; Code:
 
@@ -233,7 +233,7 @@ ON-ACTION is called with (ID KEY), KEY being the button's key or
 ON-REPLY with (ID TEXT) for an entered reply; ON-CLOSE with
 \(ID \\='dismissed) when the user dismisses the notification."
   (macos-notifications--check-actions actions)
-  (unless (cl-some (lambda (f) (eq (window-system f) 'ns)) (frame-list))
+  (unless (cl-some (lambda (f) (memq (window-system f) '(ns mac))) (frame-list))
     (user-error "Notifications need a GUI Emacs.app frame"))
   (macos-notifications--ensure-module)
   (macos-notifications--ensure-channel)
