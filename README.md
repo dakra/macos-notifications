@@ -15,8 +15,8 @@ notification permission, click lands in Lisp.
 ## Requirements
 
 - Emacs 28.1+ with dynamic module support and a GUI frame from the NS
-  build or the [Emacs Mac port](https://github.com/jdtsmith/emacs-mac),
-  running from Emacs.app (a bundle LaunchServices knows about).
+  build or the Emacs Mac port, running from Emacs.app (a bundle
+  LaunchServices knows about).
 - Xcode command line tools (`clang`) to build the module.
 
 ## Install
